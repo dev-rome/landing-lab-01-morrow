@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 4321;
+// Not 4321: a running `npm run dev` must never be reused, tests always hit the production build.
+const PORT = 4322;
 const isCI = Boolean(process.env.CI);
 
 export default defineConfig({
