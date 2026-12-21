@@ -1,0 +1,45 @@
+{
+  "name": "landing-lab-01-morrow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Landing Lab Week 01: Morrow, an AI planning SaaS landing page built with Astro and native CSS.",
+  "type": "module",
+  "engines": {
+    "node": "^26"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"src/**/*.{css,astro}\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "playwright test",
+    "lhci": "lhci autorun"
+  },
+  "dependencies": {
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@lhci/cli": "0.18.0",
+    "@playwright/test": "1.66.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "eslint-plugin-jsx-a11y-x": "0.2.1",
+    "globals": "17.15.0",
+    "postcss-html": "2.0.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "stylelint": "18.2.0",
+    "stylelint-config-html": "2.0.0",
+    "stylelint-config-standard": "41.1.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0"
+  }
+}
