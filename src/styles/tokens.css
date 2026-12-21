@@ -1,0 +1,72 @@
+/*
+ * Morrow design tokens.
+ * Font families (--font-serif, --font-sans, --font-mono) come from Astro's Fonts API (astro.config.mjs).
+ * Contrast ratios are WCAG 2.2, measured against --color-paper unless noted.
+ */
+:root {
+  /* Colour */
+  --color-paper: #f6f3ec;
+  --color-surface: #fff;
+  --color-ink: #1b1a17; /* 15.7:1 */
+  --color-muted: #5e584d; /* 6.4:1, smallest text allowed */
+  --color-line: #d9d2c4; /* decoration only, never text */
+  --color-line-strong: #8c8476; /* 3.3:1, input borders */
+  --color-accent: #c2410c; /* 4.7:1; white text on it 5.2:1 */
+  --color-accent-hover: #9a3412; /* white text on it 7.3:1 */
+  --color-accent-soft: #fce7da;
+  --color-marker: #f7d74a; /* ink text on it 12.2:1 */
+  --color-night: #1b1a17;
+  --color-on-night: #f6f3ec;
+  --color-muted-on-night: #b4ac9d; /* 7.7:1 on night */
+
+  /* Type scale: fluid between 360px and 1440px viewports */
+  --step-minus-1: clamp(0.75rem, 0.7292rem + 0.0926vw, 0.8125rem);
+  --step-0: clamp(1rem, 0.9792rem + 0.0926vw, 1.0625rem);
+  --step-1: clamp(1.1875rem, 1.1667rem + 0.0926vw, 1.25rem);
+  --step-2: clamp(1.375rem, 1.2917rem + 0.3704vw, 1.625rem);
+  --step-3: clamp(1.75rem, 1.5833rem + 0.7407vw, 2.25rem);
+  --step-4: clamp(2.25rem, 1.9167rem + 1.4815vw, 3.25rem);
+  --step-5: clamp(3rem, 2.3333rem + 2.963vw, 5rem);
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-body: 1.55;
+  --tracking-display: -0.025em;
+  --tracking-heading: -0.015em;
+  --tracking-label: 0.07em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  /* Spacing: 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --space-section: clamp(4rem, 2.8333rem + 5.1852vw, 7.5rem);
+
+  /* Layout */
+  --container-max: 80rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --measure: 34em;
+  --target-min: 2.75rem; /* 44px touch target */
+
+  /* Shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --shadow-sm: 0 1px 2px rgb(27 26 23 / 8%);
+  --shadow-lg: 0 1.5rem 3rem -2rem rgb(27 26 23 / 35%);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+}
