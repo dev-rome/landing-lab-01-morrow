@@ -1,8 +1,6 @@
 import { defineConfig, fontProviders } from "astro/config";
 
-// https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-  // Fonts are downloaded at build time and self-hosted, with metric-matched fallbacks to avoid layout shift.
   fonts: [
     {
       provider: fontProviders.fontsource(),
