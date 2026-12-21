@@ -1,20 +1,17 @@
-/* --font-serif, --font-sans and --font-mono are set by the Astro Fonts API. Contrast ratios are against paper. */
 :root {
   --color-paper: #f6f3ec;
   --color-surface: #fff;
-  --color-ink: #1b1a17; /* 15.7:1 */
-  --color-muted: #5e584d; /* 6.4:1, smallest text allowed */
-  --color-line: #d9d2c4; /* decoration only, never text */
-  --color-line-strong: #8c8476; /* 3.3:1, input borders */
-  --color-accent: #c2410c; /* 4.7:1; white text on it 5.2:1 */
-  --color-accent-hover: #9a3412; /* white text on it 7.3:1 */
+  --color-ink: #1b1a17;
+  --color-muted: #5e584d;
+  --color-line: #d9d2c4;
+  --color-line-strong: #8c8476;
+  --color-accent: #c2410c;
+  --color-accent-hover: #9a3412;
   --color-accent-soft: #fce7da;
-  --color-marker: #f7d74a; /* ink text on it 12.2:1 */
+  --color-marker: #f7d74a;
   --color-night: #1b1a17;
   --color-on-night: #f6f3ec;
-  --color-muted-on-night: #b4ac9d; /* 7.7:1 on night */
-
-  /* Fluid from 360px to 1440px viewports */
+  --color-muted-on-night: #b4ac9d;
   --step-minus-1: clamp(0.75rem, 0.7292rem + 0.0926vw, 0.8125rem);
   --step-0: clamp(1rem, 0.9792rem + 0.0926vw, 1.0625rem);
   --step-1: clamp(1.1875rem, 1.1667rem + 0.0926vw, 1.25rem);
