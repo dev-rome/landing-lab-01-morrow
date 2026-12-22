@@ -1,0 +1,270 @@
+---
+const reasons = [
+  { reason: "Blocks 3 paying customers", source: "from #support, Mon 16:02" },
+  { reason: "Due Friday", source: "from the investor email thread" },
+  { reason: "Biggest day-2 drop-off", source: "from growth sync notes" },
+];
+
+const schedule = [
+  { label: "Standup" },
+  { label: "Fix CSV export", kind: "top" },
+  { label: "Lunch" },
+  { label: "Investor update", kind: "next" },
+];
+
+const tools = ["Linear", "Notion", "Slack", "Google Calendar"];
+---
+
+<section id="features" class="features container" aria-labelledby="features-title">
+  <div class="heading reveal">
+    <p class="eyebrow">Features</p>
+    <h2 id="features-title">An AI you can argue with, because it shows its working.</h2>
+  </div>
+
+  <div class="cards">
+    <article class="card card-why reveal">
+      <h3>Every pick comes with a why.</h3>
+      <p>
+        No black-box scores. Each priority cites the note it came from and the reason it ranks where
+        it does, so you can overrule it in one click.
+      </p>
+      <ul class="reasons">
+        {reasons.map(({ reason, source }, i) => (
+          <li class="reason" style={`--i: ${i}`}>
+            <mark>{reason}</mark> <span class="source">{source}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+
+    <article class="card reveal">
+      <h3>Ranks by impact, not volume.</h3>
+      <p>
+        The loudest thread doesn’t win. Customer impact, deadlines and what blocks what decide the
+        order.
+      </p>
+    </article>
+
+    <article class="card reveal">
+      <h3>Plans around real calendars.</h3>
+      <p>Morrow sees meetings and focus time, then places work where it fits.</p>
+      <div class="calendar">
+        <ul class="schedule" aria-label="Example day">
+          {schedule.map(({ label, kind }, i) => (
+            <li class:list={["block", kind]} style={`--i: ${i}`}>
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+
+    <article class="card card-tools reveal">
+      <div class="tools-copy">
+        <h3>Hands off to the tools you use.</h3>
+        <p>Send the plan as issues, pages or a morning post. Connect them when you’re ready.</p>
+      </div>
+      <ul class="tools" aria-label="Supported tools">
+        {tools.map((tool) => (
+          <li class="tool">{tool}</li>
+        ))}
+      </ul>
+    </article>
+  </div>
+</section>
+
+<style>
+  .features {
+    --heading-max: 45rem;
+
+    display: grid;
+    gap: var(--space-7);
+    padding-block-end: var(--space-section);
+  }
+
+  .heading {
+    display: grid;
+    gap: var(--space-3);
+    max-inline-size: var(--heading-max);
+  }
+
+  h2 {
+    font-size: var(--step-4);
+    line-height: var(--leading-tight);
+  }
+
+  h3 {
+    font-size: var(--step-2);
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .card {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-line);
+    border-radius: var(--radius-lg);
+    color: var(--color-muted);
+  }
+
+  .card h3 {
+    color: var(--color-ink);
+  }
+
+  .card-why {
+    gap: var(--space-4);
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  .card-why h3 {
+    font-size: var(--step-3);
+  }
+
+  .reasons {
+    display: grid;
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
+    view-timeline-name: --reasons;
+  }
+
+  .reason {
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+  }
+
+  .source {
+    color: var(--color-muted);
+  }
+
+  .calendar {
+    container-type: inline-size;
+    margin-block-start: var(--space-3);
+  }
+
+  .schedule {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-1);
+    view-timeline-name: --schedule;
+  }
+
+  .block {
+    padding: var(--space-2);
+    background: var(--color-line);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+    font-size: var(--step-minus-1);
+    white-space: nowrap;
+  }
+
+  .top {
+    background: var(--color-accent);
+    color: var(--color-surface);
+  }
+
+  .next {
+    background: var(--color-marker);
+  }
+
+  @container (width >= 28rem) {
+    .schedule {
+      grid-template-columns: repeat(2, minmax(0, 1fr) minmax(0, 2fr));
+    }
+  }
+
+  .card-tools {
+    gap: var(--space-5);
+  }
+
+  .tools-copy {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .tool {
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-width) solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+  }
+
+  @media (width >= 64rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: var(--space-6);
+    }
+
+    .card-why {
+      grid-row: span 2;
+      grid-template-rows: auto auto 1fr;
+      align-content: stretch;
+    }
+
+    .reasons {
+      align-self: end;
+    }
+
+    .card-tools {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* Ranges start once the whole list is on screen, then step along by --i. */
+      .reason mark {
+        animation-name: mark-sweep;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: --reasons;
+        animation-range: entry calc(100% + var(--i) * var(--space-6)) entry
+          calc(100% + (var(--i) + 1) * var(--space-6));
+      }
+
+      .block {
+        animation-name: block-in;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: --schedule;
+        animation-range: entry calc(100% + var(--i) * var(--space-5)) entry
+          calc(100% + (var(--i) + 1) * var(--space-5));
+      }
+    }
+  }
+
+  @keyframes block-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>
