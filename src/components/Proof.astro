@@ -1,0 +1,154 @@
+---
+const shortQuotes = [
+  {
+    quote:
+      "“The ‘why’ lines are the feature. I argue with Morrow every morning and it’s usually right.”",
+    source: "Dev lead · seed-stage fintech",
+  },
+  {
+    quote: "“I paste the week’s chaos on Sunday night and wake up to a plan.”",
+    source: "Solo founder · AI tooling",
+  },
+];
+---
+
+<section class="proof" aria-labelledby="proof-title">
+  <div class="container inner">
+    <h2 id="proof-title" class="title eyebrow">
+      What teams say
+    </h2>
+
+    <figure class="lead-quote reveal">
+      <blockquote>
+        “Our Monday standup used to end with fourteen ‘priorities’. Now it ends with three, and{" "}
+        <mark>everyone knows why.</mark>”
+      </blockquote>
+      <figcaption class="person">
+        <span class="avatar" aria-hidden="true">
+          PR
+        </span>
+        <span>
+          <span class="name">Priya Raman</span>
+          <span class="role">Co-founder, Fieldnote · 8-person team</span>
+        </span>
+      </figcaption>
+    </figure>
+
+    <div class="short-quotes">
+      {shortQuotes.map(({ quote, source }) => (
+        <figure class="short-quote reveal">
+          <blockquote>{quote}</blockquote>
+          <figcaption class="eyebrow">{source}</figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <p class="disclosure">
+      Morrow is a concept by Dev Rome Solutions. These customers and quotes are fictional.
+    </p>
+  </div>
+</section>
+
+<style>
+  .proof {
+    padding-block: var(--space-section);
+    background: var(--color-surface);
+    border-block: var(--border-width) solid var(--color-line);
+  }
+
+  .inner {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .lead-quote {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+  }
+
+  .lead-quote blockquote {
+    font-family: var(--font-serif);
+    font-size: var(--step-4);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: pretty;
+    view-timeline-name: --quote;
+  }
+
+  .person {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+  }
+
+  .avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--space-7);
+    block-size: var(--space-7);
+    background: var(--color-accent-soft);
+    border-radius: var(--radius-pill);
+    color: var(--color-accent-hover);
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+  }
+
+  .name,
+  .role {
+    display: block;
+  }
+
+  .role {
+    text-wrap: balance;
+  }
+
+  .name {
+    font-weight: var(--weight-medium);
+  }
+
+  .role,
+  .disclosure {
+    color: var(--color-muted);
+  }
+
+  .short-quotes {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .short-quote {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--color-paper);
+    border: var(--border-width) solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+
+  @media (width >= 64rem) {
+    .inner {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      column-gap: var(--space-8);
+    }
+
+    .title,
+    .disclosure {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lead-quote mark {
+        animation-name: mark-sweep;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: --quote;
+        animation-range: entry 100% entry calc(100% + var(--space-9));
+      }
+    }
+  }
+</style>
