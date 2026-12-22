@@ -142,6 +142,25 @@ mark {
   margin-inline: auto;
 }
 
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation-name: reveal-up;
+      animation-timing-function: var(--ease-out);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-4);
+  }
+}
+
 /* Safety net: components set their own reduced-motion end states; this catches anything missed. */
 @media (prefers-reduced-motion: reduce) {
   *,
