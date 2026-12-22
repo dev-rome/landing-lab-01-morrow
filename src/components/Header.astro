@@ -1,0 +1,286 @@
+---
+import Logo from "./Logo.astro";
+
+const links = [
+  { href: "#how", label: "How it works" },
+  { href: "#features", label: "Features" },
+  { href: "#pricing", label: "Pricing" },
+  { href: "#faq", label: "FAQ" },
+];
+---
+
+<a class="skip-link" href="#main">
+  Skip to content
+</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="/">
+      <Logo />
+      <span>Morrow</span>
+    </a>
+
+    <nav id="site-menu" class="site-nav" aria-label="Main" popover>
+      <ul class="nav-links">
+        {links.map(({ href, label }) => (
+          <li>
+            <a href={href}>{label}</a>
+          </li>
+        ))}
+      </ul>
+      <a class="sign-in" href="/sign-in">
+        Sign in
+      </a>
+    </nav>
+
+    <div class="actions">
+      <a class="button button-dark" href="#start">
+        Try it free
+      </a>
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        aria-controls="site-menu"
+        aria-expanded="false"
+      >
+        <span class="visually-hidden">Menu</span>
+        <svg
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          aria-hidden="true"
+        >
+          <path d="M3 7h14M3 13h14"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLElement>("#site-menu");
+  const toggle = document.querySelector<HTMLButtonElement>('[popovertarget="site-menu"]');
+
+  menu?.addEventListener("toggle", (event) => {
+    toggle?.setAttribute("aria-expanded", String((event as ToggleEvent).newState === "open"));
+  });
+
+  // Popovers stay open when a link inside them is followed; close it so the target section is visible.
+  menu?.addEventListener("click", (event) => {
+    if (event.target instanceof HTMLAnchorElement && menu.matches(":popover-open")) {
+      menu.hidePopover();
+    }
+  });
+</script>
+
+<style>
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-3);
+    inset-inline-start: var(--space-3);
+    z-index: 20;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-ink);
+    color: var(--color-on-night);
+    border-radius: var(--radius-sm);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  .site-header {
+    --header-height: 4.5rem;
+
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    isolation: isolate;
+  }
+
+  /* Scrolled state lives on a pseudo-element so the scroll effect only animates opacity. */
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-paper);
+    border-block-end: var(--border-width) solid var(--color-line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    min-block-size: var(--header-height);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-heading);
+    text-decoration: none;
+    transform-origin: left center;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .nav-links {
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav a {
+    text-decoration: none;
+  }
+
+  .menu-button {
+    display: grid;
+    place-items: center;
+    inline-size: var(--target-min);
+    block-size: var(--target-min);
+    padding: 0;
+    background: transparent;
+    border: var(--border-width) solid var(--color-line-strong);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+  }
+
+  .menu-button svg {
+    inline-size: 1.25rem;
+  }
+
+  .site-nav {
+    position: fixed;
+    inset: var(--header-height) var(--gutter) auto;
+    inline-size: auto;
+    margin: 0;
+    padding: var(--space-3) var(--space-5) var(--space-5);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: var(--border-width) solid var(--color-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      translate var(--duration-base) var(--ease-out),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+  }
+
+  .site-nav:not(:popover-open) {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--space-3));
+  }
+
+  @starting-style {
+    .site-nav:popover-open {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--space-3));
+    }
+  }
+
+  .nav-links a,
+  .sign-in {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--target-min);
+    font-size: var(--step-1);
+    border-block-end: var(--border-width) solid var(--color-line);
+  }
+
+  .sign-in {
+    border-block-end: 0;
+  }
+
+  @media (width >= 64rem) {
+    .menu-button {
+      display: none;
+    }
+
+    /* On desktop the same nav is shown inline; the popover is never opened. */
+    .site-nav {
+      position: static;
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-6);
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .site-nav:not(:popover-open) {
+      opacity: 1;
+      translate: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--space-6);
+      margin-inline: auto;
+    }
+
+    .nav-links a,
+    .sign-in {
+      display: inline;
+      min-block-size: auto;
+      font-size: var(--step-0);
+      border: 0;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header::before {
+        animation-name: header-backdrop;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 120px;
+      }
+
+      .logo {
+        animation-name: header-logo;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 120px;
+      }
+    }
+  }
+
+  .site-nav a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  @keyframes header-backdrop {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes header-logo {
+    to {
+      scale: 0.9;
+    }
+  }
+</style>
