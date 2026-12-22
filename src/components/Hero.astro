@@ -1,17 +1,17 @@
 ---
-const scraps = [
-  { text: "pls fix onboarding email??", x: "6%", y: "3.5rem", tilt: "-6deg" },
-  { text: "investor update — due Fri", x: "54%", y: "4.25rem", tilt: "4deg" },
-  { text: "CSV export breaks >10k rows", x: "48%", y: "8.75rem", tilt: "-3deg" },
-  { text: "renew domain (done)", x: "22%", y: "7.5rem", tilt: "2deg", done: true },
-  { text: "lunch w/ Sam re: hiring", x: "9%", y: "10.75rem", tilt: "-2deg" },
+import { notes, plan } from "../data/sample-notes";
+import PlanCard from "./PlanCard.astro";
+
+const positions = [
+  { x: "6%", y: "3.5rem" },
+  { x: "54%", y: "4.25rem" },
+  { x: "48%", y: "8.75rem" },
+  { x: "22%", y: "7.5rem" },
+  { x: "9%", y: "10.75rem" },
+  { x: "60%", y: "12.5rem" },
 ];
 
-const plan = [
-  { task: "Fix CSV export", why: "Blocks 3 paying customers this week." },
-  { task: "Send investor update", why: "Due Friday; needs export numbers from 01." },
-  { task: "Rewrite onboarding email", why: "Day-2 drop-off is your biggest leak." },
-];
+const scraps = notes.map((note, i) => ({ ...note, ...positions[i] }));
 ---
 
 <section class="hero container" aria-labelledby="hero-title">
@@ -48,12 +48,12 @@ const plan = [
 
   <figure class="panel">
     <figcaption class="visually-hidden">
-      Example: Morrow reads six notes and ranks three priorities for tomorrow.
+      Example: Morrow reads {notes.length} notes and ranks {plan.length} priorities for tomorrow.
     </figcaption>
 
     <p class="panel-status eyebrow" aria-hidden="true">
-      <span>Reading 6 notes</span>
-      <span>→ Ranked 3</span>
+      <span>Reading {notes.length} notes</span>
+      <span>→ Ranked {plan.length}</span>
     </p>
 
     <ul class="scraps" aria-hidden="true">
@@ -67,24 +67,8 @@ const plan = [
       ))}
     </ul>
 
-    <div class="plan">
-      <div class="plan-head">
-        <p class="plan-title">Tomorrow</p>
-        <p class="eyebrow">Tue 22 Dec · 3 priorities</p>
-      </div>
-      <ol class="plan-list">
-        {plan.map(({ task, why }, i) => (
-          <li class="plan-item" style={`--i: ${i}`}>
-            <span class="plan-rank" aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <div>
-              <p class="plan-task">{i === 0 ? <mark>{task}</mark> : task}</p>
-              <p class="plan-why">Why: {why}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+    <div class="plan-slot">
+      <PlanCard reveal="load" />
     </div>
   </figure>
 </section>
@@ -119,13 +103,6 @@ const plan = [
     font-size: var(--step-5);
     line-height: var(--leading-tight);
     letter-spacing: var(--tracking-display);
-  }
-
-  mark {
-    padding-inline: 0.08em;
-    background: linear-gradient(var(--color-marker), var(--color-marker)) no-repeat 0 0 / 100% 100%;
-    color: var(--color-ink);
-    box-decoration-break: clone;
   }
 
   .lead {
@@ -231,58 +208,6 @@ const plan = [
     text-decoration: line-through;
   }
 
-  .plan {
-    display: grid;
-    gap: var(--space-3);
-    padding: var(--space-5);
-    background: var(--color-paper);
-    border: var(--border-width) solid var(--color-line);
-    border-radius: var(--radius-md);
-  }
-
-  .plan-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-2);
-  }
-
-  .plan-title {
-    font-family: var(--font-serif);
-    font-size: var(--step-2);
-    font-weight: var(--weight-medium);
-  }
-
-  .plan-list {
-    display: grid;
-    gap: var(--space-3);
-    padding: 0;
-    list-style: none;
-  }
-
-  .plan-item {
-    display: grid;
-    grid-template-columns: var(--space-6) 1fr;
-    gap: var(--space-3);
-    padding-block-start: var(--space-3);
-    border-block-start: var(--border-width) solid var(--color-line);
-  }
-
-  .plan-rank {
-    font-family: var(--font-mono);
-    color: var(--color-accent);
-  }
-
-  .plan-task {
-    font-weight: var(--weight-medium);
-  }
-
-  .plan-why {
-    font-size: var(--step-minus-1);
-    color: var(--color-muted);
-  }
-
   @media (width >= 64rem) {
     .hero {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -315,7 +240,7 @@ const plan = [
       display: block;
     }
 
-    .plan {
+    .plan-slot {
       position: absolute;
       inset: auto var(--space-5) var(--space-5);
     }
@@ -337,33 +262,12 @@ const plan = [
       animation-timing-function: var(--ease-out);
       animation-fill-mode: both;
     }
-
-    .plan-item {
-      animation-name: plan-item-in;
-      animation-duration: var(--duration-base);
-      animation-delay: calc(var(--duration-slow) * 1.5 + var(--i) * var(--stagger) * 2);
-      animation-timing-function: var(--ease-out);
-      animation-fill-mode: both;
-    }
-  }
-
-  @keyframes mark-sweep {
-    from {
-      background-size: 0% 100%;
-    }
   }
 
   @keyframes scrap-settle {
     from {
       rotate: calc(var(--tilt) * 3);
       translate: 0 calc(-1 * var(--space-3));
-    }
-  }
-
-  @keyframes plan-item-in {
-    from {
-      opacity: 0;
-      translate: 0 var(--space-2);
     }
   }
 </style>
