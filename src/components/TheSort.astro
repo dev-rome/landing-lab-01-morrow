@@ -1,0 +1,310 @@
+---
+import { notes } from "../data/sample-notes";
+import PlanCard from "./PlanCard.astro";
+
+const steps = [
+  { label: "Read", text: "Morrow reads every note, thread and list you paste." },
+  { label: "Rank", text: "It weighs deadlines, blockers and who’s waiting, then picks three." },
+  { label: "Plan", text: "You get tomorrow’s plan, with the reason behind each pick." },
+];
+
+const shifts = ["1.5rem", "-2rem", "2.5rem", "-1rem", "1rem", "-2.5rem"];
+---
+
+<section id="how" class="sort" tabindex="-1" aria-labelledby="sort-title">
+  <div class="stage">
+    <div class="container stage-inner">
+      <div class="copy">
+        <p class="eyebrow">How it works</p>
+        <h2 id="sort-title">From pile to plan in one scroll.</h2>
+        <ol class="steps">
+          {steps.map(({ label, text }, i) => (
+            <li class="step" style={`--i: ${i}`}>
+              <p class="step-label">
+                <span class="step-number" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {label}
+              </p>
+              <p class="step-text">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="board">
+        <ul class="pile" aria-hidden="true">
+          {notes.map(({ text, tilt, rank }, i) => (
+            <li
+              class:list={["scrap", rank ? "ranked" : "dropped"]}
+              style={`--tilt: ${tilt}; --shift: ${shifts[i]}`}
+              data-rank={rank && String(rank).padStart(2, "0")}
+            >
+              {rank ? <mark>{text}</mark> : text}
+            </li>
+          ))}
+        </ul>
+        <div class="plan-slot">
+          <PlanCard reveal="scroll" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sort {
+    --sort-length: 200svh;
+
+    padding-block: var(--space-section);
+    outline: none;
+  }
+
+  .stage-inner {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .copy {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  h2 {
+    font-size: var(--step-4);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .steps {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    display: grid;
+    gap: var(--space-1);
+    padding-block-start: var(--space-3);
+    background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat 0 0 / 100%
+      var(--focus-width);
+    border-block-start: var(--focus-width) solid var(--color-line);
+  }
+
+  .step-label {
+    display: flex;
+    gap: var(--space-3);
+    font-weight: var(--weight-medium);
+  }
+
+  .step-number {
+    font-family: var(--font-mono);
+    color: var(--color-accent);
+  }
+
+  .step-text {
+    max-inline-size: var(--measure);
+    color: var(--color-muted);
+  }
+
+  .board {
+    display: grid;
+    align-content: start;
+  }
+
+  .pile {
+    display: none;
+  }
+
+  @media (width >= 64rem) {
+    .sort {
+      --sort-length: 250svh;
+    }
+
+    .stage-inner {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-8);
+      align-items: center;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .sort {
+        min-block-size: var(--sort-length);
+        padding-block: 0;
+        view-timeline-name: --sort;
+        view-timeline-inset: 0;
+      }
+
+      .stage {
+        position: sticky;
+        inset-block-start: 0;
+        display: grid;
+        align-items: center;
+        min-block-size: 100svh;
+        padding-block: calc(var(--header-height) + var(--space-5)) var(--space-5);
+      }
+
+      .step {
+        animation-name: step-progress;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --sort;
+        animation-range: contain calc(var(--i) * 33%) contain calc((var(--i) + 1) * 33%);
+      }
+
+      .board > * {
+        grid-area: 1 / 1;
+      }
+
+      .pile {
+        display: grid;
+        gap: var(--space-3);
+        align-content: start;
+        padding: var(--space-2) 0;
+        list-style: none;
+        animation-name: pile-out;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: --sort;
+        animation-range: contain 66% contain 80%;
+      }
+
+      .scrap {
+        position: relative;
+        justify-self: start;
+        padding: var(--space-2) var(--space-4);
+        background: var(--color-surface);
+        border: var(--border-width) solid var(--color-line);
+        border-radius: var(--radius-sm);
+        box-shadow: var(--shadow-sm);
+        color: var(--color-ink);
+        animation-name: scrap-straighten;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: --sort;
+        animation-range: contain 0% contain 30%;
+      }
+
+      .ranked mark {
+        animation-name: mark-sweep;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: --sort;
+        animation-range: contain 36% contain 52%;
+      }
+
+      .ranked::before {
+        position: absolute;
+        inset: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) auto auto;
+        padding: 0 var(--space-1);
+        background: var(--color-accent);
+        border-radius: var(--radius-sm);
+        color: var(--color-surface);
+        font-family: var(--font-mono);
+        font-size: var(--step-minus-1);
+        content: attr(data-rank);
+        animation-name: badge-in;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: --sort;
+        animation-range: contain 48% contain 58%;
+      }
+
+      .dropped {
+        color: var(--color-muted);
+      }
+
+      .dropped::after {
+        position: absolute;
+        inset: 50% var(--space-3) auto;
+        block-size: var(--border-width);
+        background: var(--color-line-strong);
+        content: "";
+        animation-name: strike;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: --sort;
+        animation-range: contain 44% contain 60%;
+      }
+
+      .plan-slot {
+        animation-name: plan-in;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: --sort;
+        animation-range: contain 70% contain 82%;
+      }
+
+      @media (width < 64rem) {
+        .steps {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        /* Too tall for a pinned phone screen; kept for screen readers. */
+        .step-text {
+          position: absolute;
+          inline-size: 1px;
+          block-size: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+      }
+
+      @media (width >= 64rem) {
+        .pile {
+          display: flex;
+          flex-wrap: wrap;
+          place-content: center;
+          gap: var(--space-5) var(--space-6);
+          padding: var(--space-7) var(--space-4);
+        }
+      }
+    }
+  }
+
+  @keyframes step-progress {
+    from {
+      background-size: 0% var(--focus-width);
+    }
+  }
+
+  @keyframes scrap-straighten {
+    from {
+      rotate: calc(var(--tilt) * 2);
+      translate: var(--shift) 0;
+    }
+  }
+
+  @keyframes badge-in {
+    from {
+      opacity: 0;
+      scale: 0.6;
+    }
+  }
+
+  @keyframes strike {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  @keyframes pile-out {
+    to {
+      opacity: 0;
+      scale: 0.96;
+      translate: 0 var(--space-6);
+    }
+  }
+
+  @keyframes plan-in {
+    from {
+      opacity: 0;
+      translate: 0 var(--space-6);
+    }
+  }
+</style>

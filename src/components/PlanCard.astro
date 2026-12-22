@@ -1,0 +1,115 @@
+---
+import { plan, planDate } from "../data/sample-notes";
+
+interface Props {
+  reveal?: "load" | "scroll";
+}
+
+const { reveal } = Astro.props;
+---
+
+<div class="plan" data-reveal={reveal}>
+  <div class="plan-head">
+    <p class="plan-title">Tomorrow</p>
+    <p class="eyebrow">
+      {planDate} · {plan.length} priorities
+    </p>
+  </div>
+  <ol class="plan-list">
+    {plan.map(({ task, why }, i) => (
+      <li class="plan-item" style={`--i: ${i}`}>
+        <span class="plan-rank" aria-hidden="true">
+          {String(i + 1).padStart(2, "0")}
+        </span>
+        <div>
+          <p class="plan-task">{i === 0 ? <mark>{task}</mark> : task}</p>
+          <p class="plan-why">Why: {why}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .plan {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--color-paper);
+    border: var(--border-width) solid var(--color-line);
+    border-radius: var(--radius-md);
+  }
+
+  .plan-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .plan-title {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    font-weight: var(--weight-medium);
+  }
+
+  .plan-list {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .plan-item {
+    display: grid;
+    grid-template-columns: var(--space-6) 1fr;
+    gap: var(--space-3);
+    padding-block-start: var(--space-3);
+    border-block-start: var(--border-width) solid var(--color-line);
+  }
+
+  .plan-rank {
+    font-family: var(--font-mono);
+    color: var(--color-accent);
+  }
+
+  .plan-task {
+    font-weight: var(--weight-medium);
+  }
+
+  .plan-why {
+    font-size: var(--step-minus-1);
+    color: var(--color-muted);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal="load"] .plan-item {
+      animation-name: plan-item-in;
+      animation-duration: var(--duration-base);
+      animation-delay: calc(var(--duration-slow) * 1.5 + var(--i) * var(--stagger) * 2);
+      animation-timing-function: var(--ease-out);
+      animation-fill-mode: both;
+    }
+  }
+
+  /* --sort is the view timeline The Sort section defines on its ancestor. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      [data-reveal="scroll"] .plan-item {
+        animation-name: plan-item-in;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: --sort;
+        animation-range: contain calc(76% + var(--i) * 6%) contain calc(84% + var(--i) * 6%);
+      }
+    }
+  }
+
+  @keyframes plan-item-in {
+    from {
+      opacity: 0;
+      translate: 0 var(--space-2);
+    }
+  }
+</style>

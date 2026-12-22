@@ -69,6 +69,19 @@ a {
   outline-offset: var(--focus-offset);
 }
 
+mark {
+  padding-inline: 0.08em;
+  background: linear-gradient(var(--color-marker), var(--color-marker)) no-repeat 0 0 / 100% 100%;
+  color: var(--color-ink);
+  box-decoration-break: clone;
+}
+
+@keyframes mark-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
 ::selection {
   background: var(--color-marker);
   color: var(--color-ink);
