@@ -16,6 +16,15 @@ test.describe("page shell", () => {
   });
 
   test("has no automatically detectable WCAG A/AA violations", async ({ page }) => {
+    // Contrast is only meaningful once load animations have settled; scroll-driven ones never finish.
+    await page.evaluate(() =>
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((animation) => animation.timeline === document.timeline)
+          .map((animation) => animation.finished),
+      ),
+    );
     const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
     expect(results.violations).toEqual([]);
   });

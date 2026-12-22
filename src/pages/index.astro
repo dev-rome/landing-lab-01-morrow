@@ -1,5 +1,6 @@
 ---
 import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const title = "Morrow — AI planning for small teams";
@@ -9,8 +10,7 @@ const description =
 
 <BaseLayout title={title} description={description}>
   <Header />
-  <main id="main" class="container">
-    <h1>Morrow</h1>
-    <p>{description}</p>
+  <main id="main">
+    <Hero />
   </main>
 </BaseLayout>
