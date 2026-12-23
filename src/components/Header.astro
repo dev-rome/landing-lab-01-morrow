@@ -1,12 +1,6 @@
 ---
+import { SECTION_LINKS, START_LINK } from "../data/site";
 import Logo from "./Logo.astro";
-
-const links = [
-  { href: "#how", label: "How it works" },
-  { href: "#features", label: "Features" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
-];
 ---
 
 <a class="skip-link" href="#main">
@@ -22,19 +16,21 @@ const links = [
 
     <nav id="site-menu" class="site-nav" aria-label="Main" popover>
       <ul class="nav-links">
-        {links.map(({ href, label }) => (
+        {SECTION_LINKS.map(({ href, label }) => (
           <li>
-            <a href={href}>{label}</a>
+            <a class="link" href={href}>
+              {label}
+            </a>
           </li>
         ))}
       </ul>
-      <a class="sign-in" href="/sign-in">
+      <a class="link sign-in" href="/sign-in">
         Sign in
       </a>
     </nav>
 
     <div class="actions">
-      <a class="button button-dark" href="#start">
+      <a class="button button-dark" href={START_LINK}>
         Try it free
       </a>
       <button
@@ -138,10 +134,6 @@ const links = [
   .nav-links {
     padding: 0;
     list-style: none;
-  }
-
-  .site-nav a {
-    text-decoration: none;
   }
 
   .menu-button {
@@ -267,7 +259,6 @@ const links = [
 
   .site-nav a:hover {
     color: var(--color-accent);
-    text-decoration: underline;
   }
 
   @keyframes header-backdrop {
