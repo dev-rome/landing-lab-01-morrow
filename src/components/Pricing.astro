@@ -1,0 +1,198 @@
+---
+const tiers = [
+  {
+    name: "Free",
+    price: "$0",
+    audience: "For founders and tiny teams finding their rhythm.",
+    features: ["Up to 3 seats", "30 plans a month", "Every note type"],
+    cta: "Start free",
+  },
+  {
+    name: "Team",
+    price: "$12",
+    unit: "per seat per month",
+    badge: "Best for teams",
+    audience: "For teams of 4–20 shipping every week.",
+    features: [
+      "Unlimited plans",
+      "Calendar-aware scheduling",
+      "Linear, Notion and Slack hand-off",
+      "Team-wide priorities view",
+    ],
+    cta: "Try Team free for 14 days",
+    highlighted: true,
+  },
+];
+---
+
+<section id="pricing" class="pricing container" aria-labelledby="pricing-title">
+  <div class="heading reveal">
+    <p class="eyebrow">Pricing</p>
+    <h2 id="pricing-title">Start free. Pay when the team grows.</h2>
+  </div>
+
+  <div class="tiers">
+    {tiers.map(({ name, price, unit, badge, audience, features, cta, highlighted }) => (
+      <article class:list={["tier", "reveal", { highlighted }]}>
+        <div class="tier-head">
+          <h3>{name}</h3>
+          {badge && <p class="badge eyebrow">{badge}</p>}
+        </div>
+        <p>
+          <span class="price">{price}</span> {unit && <span class="quiet">{unit}</span>}
+        </p>
+        <p class="quiet">{audience}</p>
+        <ul class="features">
+          {features.map((feature) => (
+            <li class="feature">
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M4 10l4 4 8-8" />
+              </svg>
+              {feature}
+            </li>
+          ))}
+        </ul>
+        <a class:list={["button", highlighted ? "button-accent" : "button-outline"]} href="#start">
+          {cta}
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .pricing {
+    --tiers-max: 58rem;
+
+    display: grid;
+    gap: var(--space-7);
+    justify-items: center;
+    padding-block: var(--space-section);
+  }
+
+  .heading {
+    display: grid;
+    gap: var(--space-3);
+    text-align: center;
+  }
+
+  h2 {
+    font-size: var(--step-4);
+    line-height: var(--leading-tight);
+  }
+
+  h3 {
+    font-size: var(--step-2);
+  }
+
+  .tiers {
+    display: grid;
+    gap: var(--space-5);
+    inline-size: min(100%, var(--tiers-max));
+  }
+
+  .tier {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+
+  .tier-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .badge {
+    padding: var(--space-1) var(--space-3);
+    background: var(--color-marker);
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+  }
+
+  .price {
+    font-family: var(--font-serif);
+    font-size: var(--step-5);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .quiet {
+    color: var(--color-muted);
+  }
+
+  .features {
+    display: grid;
+    gap: var(--space-3);
+    margin-block-end: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .feature {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .feature svg {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    color: var(--color-accent);
+  }
+
+  .tier .button {
+    margin-block-start: auto;
+  }
+
+  .button-outline {
+    border: var(--border-width) solid var(--color-ink);
+  }
+
+  .button-outline:hover {
+    background: var(--color-paper);
+  }
+
+  .highlighted {
+    background: var(--color-night);
+    border-color: var(--color-night);
+    color: var(--color-on-night);
+  }
+
+  .highlighted .quiet {
+    color: var(--color-muted-on-night);
+  }
+
+  .highlighted svg {
+    color: var(--color-marker);
+  }
+
+  .highlighted :focus-visible {
+    outline-color: var(--color-marker);
+  }
+
+  @media (width >= 48rem) {
+    .tiers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 64rem) {
+    .tier {
+      padding: var(--space-6);
+    }
+  }
+</style>
