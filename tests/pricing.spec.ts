@@ -22,7 +22,7 @@ test("Free plan shows its price, features and button", async ({ page }) => {
     "30 plans a month",
     "Every note type",
   ]);
-  await expect(free.getByRole("link", { name: "Start free" })).toHaveAttribute("href", "#start");
+  await expect(free.getByRole("link", { name: "Start free" })).toHaveAttribute("href", "/#start");
 });
 
 test("Team plan shows its price, features and button", async ({ page }) => {
@@ -36,13 +36,13 @@ test("Team plan shows its price, features and button", async ({ page }) => {
   ]);
   await expect(team.getByRole("link", { name: "Try Team free for 14 days" })).toHaveAttribute(
     "href",
-    "#start",
+    "/#start",
   );
 });
 
 test("Pricing link in the header lands on the section", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: VIEWPORT_HEIGHT });
-  await page.getByRole("link", { name: "Pricing", exact: true }).click();
+  await page.getByRole("banner").getByRole("link", { name: "Pricing", exact: true }).click();
   await expect(page).toHaveURL(/#pricing$/);
   await expect(page.getByRole("heading", { name: HEADING })).toBeInViewport({ ratio: 1 });
 });

@@ -15,8 +15,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("Plan my tomorrow moves focus to How it works", async ({ page }) => {
-  await page.getByLabel("Paste your notes").fill("CSV export broken again");
-  await page.getByRole("button", { name: "Plan my tomorrow" }).click();
+  const hero = page.getByRole("region", { name: "You wrote it all down." });
+  await hero.getByLabel("Paste your notes").fill("CSV export broken again");
+  await hero.getByRole("button", { name: "Plan my tomorrow" }).click();
 
   const section = page.getByRole("region", { name: "From pile to plan in one scroll." });
   await expect(section).toBeFocused();

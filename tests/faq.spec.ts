@@ -42,7 +42,7 @@ test("keeps other answers open when one is opened", async ({ page }) => {
 
 test("FAQ link in the header lands on the section", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: VIEWPORT_HEIGHT });
-  await page.getByRole("link", { name: "FAQ", exact: true }).click();
+  await page.getByRole("banner").getByRole("link", { name: "FAQ", exact: true }).click();
   await expect(page).toHaveURL(/#faq$/);
   await expect(page.getByRole("heading", { name: HEADING })).toBeInViewport({ ratio: 1 });
 });

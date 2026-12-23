@@ -84,7 +84,7 @@ test.describe("header on mobile", () => {
 
   test("keeps the call to action visible and the nav behind a menu", async ({ page }) => {
     await expect(page.getByRole("link", { name: "Try it free" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Pricing" })).toBeHidden();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Pricing" })).toBeHidden();
   });
 
   test("opens with the keyboard and closes with Escape, returning focus", async ({ page }) => {
@@ -92,20 +92,20 @@ test.describe("header on mobile", () => {
     await menuButton.focus();
     await page.keyboard.press("Enter");
 
-    await expect(page.getByRole("link", { name: "Pricing" })).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Pricing" })).toBeVisible();
     await expect(menuButton).toHaveAttribute("aria-expanded", "true");
 
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("link", { name: "Pricing" })).toBeHidden();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Pricing" })).toBeHidden();
     await expect(menuButton).toHaveAttribute("aria-expanded", "false");
     await expect(menuButton).toBeFocused();
   });
 
   test("closes after a menu link is followed", async ({ page }) => {
     await page.getByRole("button", { name: "Menu" }).click();
-    await page.getByRole("link", { name: "Pricing" }).click();
+    await page.getByRole("banner").getByRole("link", { name: "Pricing" }).click();
 
     await expect(page).toHaveURL(/#pricing$/);
-    await expect(page.getByRole("link", { name: "Pricing" })).toBeHidden();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Pricing" })).toBeHidden();
   });
 });
