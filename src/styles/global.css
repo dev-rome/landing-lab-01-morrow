@@ -65,7 +65,7 @@ a {
 }
 
 :focus-visible {
-  outline: var(--focus-width) solid var(--color-accent);
+  outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
 }
 
@@ -108,7 +108,13 @@ mark {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out);
+}
+
+.button:active {
+  translate: 0 1px;
 }
 
 .button-dark {
@@ -129,6 +135,16 @@ mark {
   background: var(--color-accent-hover);
 }
 
+.link {
+  background: linear-gradient(currentcolor, currentcolor) no-repeat 0 100% / 0 var(--border-width);
+  text-decoration: none;
+  transition: background-size var(--duration-base) var(--ease-out);
+}
+
+.link:hover {
+  background-size: 100% var(--border-width);
+}
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--step-minus-1);
@@ -140,6 +156,17 @@ mark {
 .container {
   inline-size: min(100% - 2 * var(--gutter), var(--container-max));
   margin-inline: auto;
+}
+
+.on-night {
+  --focus-color: var(--color-marker);
+
+  background: var(--color-night);
+  color: var(--color-on-night);
+}
+
+.on-night .eyebrow {
+  color: var(--color-muted-on-night);
 }
 
 @supports (animation-timeline: view()) {
