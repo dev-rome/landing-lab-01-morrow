@@ -1,5 +1,6 @@
 ---
 import { notes, plan } from "../data/sample-notes";
+import NotesForm from "./NotesForm.astro";
 import PlanCard from "./PlanCard.astro";
 
 const positions = [
@@ -25,25 +26,7 @@ const scraps = notes.map((note, i) => ({ ...note, ...positions[i] }));
       explains why, and drafts tomorrow’s plan for your whole team.
     </p>
 
-    <form class="notes-form" data-notes-form>
-      <label class="eyebrow notes-label" for="notes">
-        Paste your notes
-      </label>
-      <div class="notes-field">
-        <input
-          id="notes"
-          name="notes"
-          type="text"
-          required
-          autocomplete="off"
-          placeholder="e.g. CSV export broken again…"
-        />
-        <button class="button button-accent" type="submit">
-          Plan my tomorrow
-        </button>
-      </div>
-      <p class="eyebrow">Free for 3 seats · No card · Never used for training</p>
-    </form>
+    <NotesForm id="hero-notes" note="Free for 3 seats · No card · Never used for training" />
   </div>
 
   <figure class="panel">
@@ -74,7 +57,7 @@ const scraps = notes.map((note, i) => ({ ...note, ...positions[i] }));
 </section>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>("[data-notes-form]");
+  const form = document.querySelector<HTMLFormElement>("#hero-notes-form");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   form?.addEventListener("submit", (event) => {
@@ -108,54 +91,6 @@ const scraps = notes.map((note, i) => ({ ...note, ...positions[i] }));
   .lead {
     max-inline-size: var(--measure);
     font-size: var(--step-1);
-    color: var(--color-muted);
-  }
-
-  .notes-form {
-    container-type: inline-size;
-    display: grid;
-    gap: var(--space-3);
-    max-inline-size: var(--measure);
-  }
-
-  .notes-label {
-    color: var(--color-ink);
-  }
-
-  .notes-field {
-    display: grid;
-    gap: var(--space-2);
-    padding: var(--space-2);
-    background: var(--color-surface);
-    border: var(--border-width) solid var(--color-line-strong);
-    border-radius: var(--radius-lg);
-  }
-
-  @container (width >= 30rem) {
-    .notes-field {
-      grid-template-columns: 1fr auto;
-      border-radius: var(--radius-pill);
-    }
-  }
-
-  .notes-field:focus-within {
-    outline: var(--focus-width) solid var(--color-accent);
-    outline-offset: var(--focus-offset);
-  }
-
-  .notes-field input {
-    min-inline-size: 0;
-    min-block-size: var(--target-min);
-    padding-inline: var(--space-4);
-    background: transparent;
-    border: 0;
-  }
-
-  .notes-field input:focus-visible {
-    outline: none;
-  }
-
-  .notes-field input::placeholder {
     color: var(--color-muted);
   }
 

@@ -48,6 +48,7 @@
   --radius-lg: 1rem;
   --radius-pill: 999px;
   --border-width: 1px;
+  --focus-color: var(--color-accent);
   --focus-width: 2px;
   --focus-offset: 3px;
   --shadow-sm: 0 1px 2px rgb(27 26 23 / 8%);

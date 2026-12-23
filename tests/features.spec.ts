@@ -35,7 +35,7 @@ test("explains four features with sourced reasons and supported tools", async ({
 
 test("Features link in the header lands on the section", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.getByRole("link", { name: "Features", exact: true }).click();
+  await page.getByRole("banner").getByRole("link", { name: "Features", exact: true }).click();
   await expect(page).toHaveURL(/#features$/);
   await expect(page.getByRole("heading", { name: SECTION })).toBeInViewport({ ratio: 1 });
 });

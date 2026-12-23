@@ -1,0 +1,79 @@
+---
+interface Props {
+  id: string;
+  note: string;
+}
+
+const { id, note } = Astro.props;
+---
+
+{/* The input has no name, so without JavaScript the notes still can't end up in the URL. */}
+<form id={`${id}-form`} class="notes-form">
+  <label class="eyebrow notes-label" for={id}>
+    Paste your notes
+  </label>
+  <div class="notes-field">
+    <input
+      id={id}
+      type="text"
+      required
+      autocomplete="off"
+      placeholder="e.g. CSV export broken again…"
+    />
+    <button class="button button-accent" type="submit">
+      Plan my tomorrow
+    </button>
+  </div>
+  <p class="eyebrow">{note}</p>
+</form>
+
+<style>
+  .notes-form {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--space-3);
+    max-inline-size: var(--measure);
+  }
+
+  .notes-label {
+    color: inherit;
+  }
+
+  .notes-field {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: var(--border-width) solid var(--color-line-strong);
+    border-radius: var(--radius-lg);
+  }
+
+  @container (width >= 30rem) {
+    .notes-field {
+      grid-template-columns: 1fr auto;
+      border-radius: var(--radius-pill);
+    }
+  }
+
+  .notes-field:has(input:focus-visible) {
+    outline: var(--focus-width) solid var(--focus-color);
+    outline-offset: var(--focus-offset);
+  }
+
+  .notes-field input {
+    min-inline-size: 0;
+    min-block-size: var(--target-min);
+    padding-inline: var(--space-4);
+    background: transparent;
+    border: 0;
+  }
+
+  .notes-field input:focus-visible {
+    outline: none;
+  }
+
+  .notes-field input::placeholder {
+    color: var(--color-muted);
+  }
+</style>

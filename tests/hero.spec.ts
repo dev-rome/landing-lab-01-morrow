@@ -1,4 +1,6 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+const hero = (page: Page) => page.getByRole("region", { name: "You wrote it all down." });
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -11,19 +13,19 @@ test("headline is fully visible on first paint", async ({ page }) => {
 });
 
 test("notes field has a visible label", async ({ page }) => {
-  await expect(page.getByLabel("Paste your notes")).toBeVisible();
+  await expect(hero(page).getByLabel("Paste your notes")).toBeVisible();
 });
 
 test("an empty submit is blocked by validation", async ({ page }) => {
-  await page.getByRole("button", { name: "Plan my tomorrow" }).click();
-  const field = page.getByLabel("Paste your notes");
+  await hero(page).getByRole("button", { name: "Plan my tomorrow" }).click();
+  const field = hero(page).getByLabel("Paste your notes");
   expect(await field.evaluate((el: HTMLInputElement) => el.validity.valueMissing)).toBe(true);
   await expect(page).toHaveURL(/\/$/);
 });
 
 test("submitting keeps the notes out of the URL", async ({ page }) => {
-  await page.getByLabel("Paste your notes").fill("CSV export broken again");
-  await page.getByRole("button", { name: "Plan my tomorrow" }).click();
+  await hero(page).getByLabel("Paste your notes").fill("CSV export broken again");
+  await hero(page).getByRole("button", { name: "Plan my tomorrow" }).click();
   await expect(page).toHaveURL(/\/$/);
 });
 

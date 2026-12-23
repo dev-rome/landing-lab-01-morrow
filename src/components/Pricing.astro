@@ -1,4 +1,6 @@
 ---
+import { START_LINK } from "../data/site";
+
 const tiers = [
   {
     name: "Free",
@@ -58,7 +60,10 @@ const tiers = [
             </li>
           ))}
         </ul>
-        <a class:list={["button", highlighted ? "button-accent" : "button-outline"]} href="#start">
+        <a
+          class:list={["button", highlighted ? "button-accent" : "button-outline"]}
+          href={START_LINK}
+        >
           {cta}
         </a>
       </article>
@@ -167,6 +172,8 @@ const tiers = [
   }
 
   .highlighted {
+    --focus-color: var(--color-marker);
+
     background: var(--color-night);
     border-color: var(--color-night);
     color: var(--color-on-night);
@@ -178,10 +185,6 @@ const tiers = [
 
   .highlighted svg {
     color: var(--color-marker);
-  }
-
-  .highlighted :focus-visible {
-    outline-color: var(--color-marker);
   }
 
   @media (width >= 48rem) {
