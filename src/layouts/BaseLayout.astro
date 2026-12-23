@@ -22,6 +22,7 @@ const { title, description } = Astro.props;
     <Font cssVariable="--font-serif" preload />
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-mono" />
+    <slot name="head" />
   </head>
   <body>
     <slot />

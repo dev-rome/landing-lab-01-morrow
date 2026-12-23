@@ -1,6 +1,7 @@
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
+  site: "https://landing-lab-01-morrow.vercel.app",
   fonts: [
     {
       provider: fontProviders.fontsource(),
