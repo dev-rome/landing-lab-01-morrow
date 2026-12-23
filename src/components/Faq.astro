@@ -1,0 +1,166 @@
+---
+const questions = [
+  {
+    question: "Do you train on my notes?",
+    answer:
+      "No. Your notes are processed to build your plan and never used to train models. You can delete everything from settings at any time.",
+  },
+  {
+    question: "How does Morrow decide what’s a priority?",
+    answer:
+      "It weighs customer impact, deadlines and what blocks what. Every pick shows its reason and the note it came from, so you can overrule it.",
+  },
+  {
+    question: "Which tools does it connect to?",
+    answer:
+      "Linear, Notion, Slack and Google Calendar, on the Team plan. You don’t need any of them to start: just paste your notes.",
+  },
+  {
+    question: "Can I cancel any time?",
+    answer:
+      "Yes. Team is billed monthly, and if you cancel you move to the Free plan and keep your past plans.",
+  },
+];
+---
+
+<section id="faq" class="faq container" aria-labelledby="faq-title">
+  <div class="heading reveal">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="faq-title">Questions founders ask first.</h2>
+  </div>
+
+  <div class="questions">
+    {questions.map(({ question, answer }, i) => (
+      <details class="item" open={i === 0}>
+        <summary>
+          {question}
+          <svg
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M4 10h12" />
+            <path class="upright" d="M10 4v12" />
+          </svg>
+        </summary>
+        <p class="answer">{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    gap: var(--space-6);
+    padding-block-end: var(--space-section);
+  }
+
+  .heading {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  h2 {
+    font-size: var(--step-4);
+    line-height: var(--leading-tight);
+  }
+
+  .item {
+    border-block-end: var(--border-width) solid var(--color-line);
+  }
+
+  .item:first-child {
+    border-block-start: var(--border-width) solid var(--color-line);
+  }
+
+  summary {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--target-min);
+    padding-block: var(--space-4);
+    font-size: var(--step-1);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    color: var(--color-accent);
+  }
+
+  svg {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    color: var(--color-accent);
+  }
+
+  .upright {
+    transform-origin: center;
+    transition: scale var(--duration-base) var(--ease-out);
+  }
+
+  .item[open] .upright {
+    scale: 1 0;
+  }
+
+  .answer {
+    max-inline-size: var(--measure);
+    padding-block-end: var(--space-5);
+    color: var(--color-muted);
+  }
+
+  @media (width >= 64rem) {
+    .faq {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-8);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      .item {
+        interpolate-size: allow-keywords;
+      }
+
+      .item::details-content {
+        block-size: 0;
+        opacity: 0;
+        overflow: clip;
+        transition-behavior: allow-discrete;
+        transition-duration: var(--duration-base);
+        transition-property: block-size, opacity, content-visibility;
+        transition-timing-function: var(--ease-out);
+      }
+
+      .item[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
+    }
+
+    /* Browsers that can't animate to the natural height fade the answer in instead. */
+    @supports not (interpolate-size: allow-keywords) {
+      .item[open] .answer {
+        animation-name: answer-in;
+        animation-duration: var(--duration-base);
+        animation-timing-function: var(--ease-out);
+      }
+    }
+  }
+
+  @keyframes answer-in {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

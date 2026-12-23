@@ -1,8 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { BREAKPOINTS, VIEWPORT_HEIGHT } from "./breakpoints";
-
-const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+import { WCAG_TAGS } from "./wcag";
 
 test.describe("page shell", () => {
   test.beforeEach(async ({ page }) => {
