@@ -1,0 +1,75 @@
+---
+import { STUDIO_URL } from "../data/site";
+import NotesForm from "./NotesForm.astro";
+---
+
+<section id="start" class="closing on-night" aria-labelledby="closing-title">
+  <div class="container inner">
+    <h2 id="closing-title">
+      Tomorrow starts with what you wrote <mark>today.</mark>
+    </h2>
+    <div class="form">
+      <NotesForm id="closing-notes" note="Free for 3 seats · Set up in under a minute" />
+      <div role="status">
+        <p id="closing-message" class="message" hidden>
+          Morrow is a concept, so your notes stayed on this page. Want a landing page like this one?{" "}
+          <a href={STUDIO_URL}>Talk to Dev Rome Solutions</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#closing-notes-form");
+  const message = document.querySelector<HTMLElement>("#closing-message");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (message) message.hidden = false;
+  });
+</script>
+
+<style>
+  .closing {
+    padding-block: var(--space-section);
+  }
+
+  .inner {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  h2 {
+    font-size: var(--step-5);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    view-timeline-name: --closing-title;
+  }
+
+  .message {
+    max-inline-size: var(--measure);
+    margin-block-start: var(--space-5);
+    font-size: var(--step-1);
+  }
+
+  @media (width >= 64rem) {
+    .inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8);
+      align-items: center;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      h2 mark {
+        animation-name: mark-sweep;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: --closing-title;
+        animation-range: entry 100% entry calc(100% + var(--space-9));
+      }
+    }
+  }
+</style>

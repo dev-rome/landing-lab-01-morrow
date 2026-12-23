@@ -1,0 +1,62 @@
+---
+import { REPO_URL, SECTION_LINKS, STUDIO_URL } from "../data/site";
+
+const links = [
+  ...SECTION_LINKS,
+  { href: REPO_URL, label: "Source code" },
+  { href: STUDIO_URL, label: "Dev Rome Solutions" },
+];
+---
+
+<footer class="site-footer on-night">
+  <div class="container inner">
+    <nav aria-label="Footer">
+      <ul class="links">
+        {links.map(({ href, label }) => (
+          <li>
+            <a class="footer-link" href={href}>
+              <span class="link">{label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <p class="credit">© 2026 Morrow · A Landing Lab concept by Dev Rome Solutions</p>
+  </div>
+</footer>
+
+<style>
+  .inner {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    border-block-start: var(--border-width) solid var(--color-muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-link {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--target-min);
+    text-decoration: none;
+  }
+
+  .credit {
+    color: var(--color-muted-on-night);
+  }
+
+  @media (width >= 80rem) {
+    .inner {
+      grid-template-columns: auto auto;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>
